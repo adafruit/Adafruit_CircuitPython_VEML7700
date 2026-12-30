@@ -335,12 +335,12 @@ class VEML7700:
                 print("Lux:", veml7700.autolux)
                 veml7700.wait_autolux(0.1)
         """
-        gain_index = 0
-        it_index = 2
+        gain_index = 0  # start with ALS gain = 1/8
+        it_index = 2  # start with ALS integration time = 100ms
         use_correction = False
 
-        self.gain_settings.index(self.light_gain)
-        self.integration_time_settings.index(self.light_integration_time)
+        self.light_gain = self.gain_settings[gain_index]
+        self.light_integration_time = self.integration_time_settings[it_index]
 
         als = self._read_als_wait()
 
